@@ -5,7 +5,10 @@ import { z } from "zod";
 
 const app = Fastify();
 
-app.register(cors, { origin: "*" });
+app.register(cors, {
+  origin: "*",
+  methods: ["GET", "POST", "DELETE"],
+});
 
 type Book = {
   id: string;
@@ -14,7 +17,7 @@ type Book = {
   publishedYear: number;
 };
 
-const books: Book[] = [];
+let books: Book[] = [];
 
 // schema validação
 const createBookSchema = z.object({
@@ -50,6 +53,21 @@ app.get("/books", async (request) => {
   return books;
 });
 
-app.listen({ port: 3333 }).then(() => {
+app.delete("/books/:id", async (request, reply) => {
+  const { id } = request.params as { id: string };
+
+  console.log("ID recebido para deletar:", id);
+
+  const bookIndex = books.findIndex((book) => book.id === id);
+
+  if (bookIndex === -1) {
+    return reply.status(404).send({ message: "Book not found" });
+  }
+
+  books.splice(bookIndex, 1);
+
+  return reply.status(204).send();
+});
+app.listen({ port: 3333, host: "0.0.0.0" }).then(() => {
   console.log("API rodando em http://localhost:3333");
 });

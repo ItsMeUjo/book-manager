@@ -1,109 +1,162 @@
-### Book Manager
+# Book Manager
 
+Aplicação FullStack para gerenciamento de livros desenvolvida como desafio técnico utilizando Fastify, Next.js e TypeScript.
 
+---
 
-#### Aplicação FullStack para gerenciamento de livros
+## Tecnologias Utilizadas
 
+### Backend
 
+* Fastify
+* TypeScript
+* Zod
+* UUID
 
-Tecnologias
+### Frontend
 
+* Next.js
+* TypeScript
+* Tailwind CSS
+* Shadcn UI
+* Lucide React
+* Sonner
 
+---
 
-* Backend: Fastify + Typescript
-* Frontend: Next.js + Tailwind CSS
-* Validação: Zod
-
-
-
-Funcionalidades
-
-
+## Funcionalidades
 
 * Cadastro de livros
 * Listagem de livros
-* Filtros por título
+* Filtro de livros por título
+* Remoção de livros
+* Interface responsiva
+* Feedback visual com toasts
 
+---
 
+## Estrutura do Projeto
 
-### Como rodar o projeto
+```bash
+book-manager/
+│
+├── backend/
+│   └── API REST com Fastify
+│
+└── frontend/
+    └── Interface em Next.js
+```
 
+---
 
+## Como Executar o Projeto
 
-###### Backend
+### 1. Clone o repositório
 
+```bash
+git clone <URL_DO_REPOSITORIO>
+```
 
+---
 
-no terminal, entre na pasta do projeto;
+## Backend
 
-digite:
+### Acesse a pasta
 
+```bash
+cd backend
+```
 
+### Instale as dependências
 
-cd .../book-manager/backend
-
-
-
+```bash
 npm install
+```
 
+### Execute o servidor
 
-
+```bash
 npm run dev
+```
 
+A API ficará disponível em:
 
+```bash
+http://localhost:3333
+```
 
-o terminal deve retornar:
+---
 
+## Frontend
 
+### Acesse a pasta
 
-> backend@1.0.0 dev
+```bash
+cd frontend
+```
 
-> tsx src/server.ts
+### Instale as dependências
 
-
-
-API rodando em http://localhost:3333
-
-
-
-###### Frontend
-
-
-
-em outro terminal, entre na pasta do projeto;
-
-digite:
-
-
-
-cd .../book-manager/frontend
-
-
-
+```bash
 npm install
+```
 
+### Execute a aplicação
 
-
+```bash
 npm run dev
+```
 
+A aplicação ficará disponível em:
 
+```bash
+http://localhost:3000
+```
 
-Aplicação disponível em hhtp://localhost:3000
+---
 
+## Endpoints da API
 
+### POST /books
 
-##### Estrutura
+Cria um novo livro.
 
+### Request Body
 
+```json
+{
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "publishedYear": 2008
+}
+```
 
-* /backend -> API REST
-* /frontend -> Interface do usuário
+---
 
+### GET /books
 
+Retorna todos os livros cadastrados.
 
-##### Decisões técnicas
+### Filtro opcional
 
+```bash
+GET /books?title=clean
+```
 
+---
 
-O projeto foi dividido em duas aplicações independentes para manter uma arquitetura mais organizada e facilitar a manutenção e escalabilidade. Os dados dos livros estão sendo armazenados em memória para simplificar a implementação do código, e para evitar dependência de um banco de dados externo. O filtro de livros foi implementado utilizando query params na rota GET /books, permitindo buscas dinâmicas pelo título.
+### DELETE /books/:id
 
+Remove um livro pelo ID.
+
+---
+
+## Decisões Técnicas
+
+* O projeto foi dividido em frontend e backend independentes para melhor organização e escalabilidade.
+* Os dados são armazenados em memória, conforme o escopo do desafio.
+* O filtro por título foi implementado utilizando query params na rota GET /books.
+* Foi utilizada validação com Zod no backend para garantir integridade dos dados recebidos.
+* O frontend foi desenvolvido com foco em responsividade, experiência do usuário e organização visual.
+
+---
